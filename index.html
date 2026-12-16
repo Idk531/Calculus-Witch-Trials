@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Calculus Conspiracy | Historical Investigation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --bg: #11110f;
+  --panel: #1c1b18;
+  --gold: #c7a45a;
+  --red: #a83e35;
+  --paper: #e4d9bd;
+  --muted: #aaa18e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: Inter, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 65px 20px 45px;
+  border-bottom: 1px solid #51442e;
+  background: radial-gradient(ellipse at center, #30271c, #11110f 75%);
+}
+
+.tag {
+  color: var(--red);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 86px);
+  line-height: 1.02;
+  margin: 25px auto;
+  max-width: 1000px;
+}
+
+h1 span { color: var(--gold); }
+
+.subtitle {
+  color: var(--muted);
+  font-family: 'Special Elite', cursive;
+  font-size: 18px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 18px;
+  border-bottom: 1px solid #38352c;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 40px 22px;
+}
+
+.disclaimer {
+  border: 1px solid var(--red);
+  padding: 16px;
+  text-align: center;
+  color: #e5a29b;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 50px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: var(--gold);
+  margin-top: 55px;
+}
+
+p {
+  color: #c9c1ae;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.hero {
+  padding: 35px;
+  background: var(--panel);
+  border-left: 4px solid var(--gold);
+  margin-bottom: 35px;
+}
+
+.hero h2 { margin-top: 0; }
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.card {
+  background: var(--panel);
+  padding: 24px;
+  border: 1px solid #39352d;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.number {
+  font-family: 'Special Elite', cursive;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+}
+
+.timeline {
+  border-left: 2px solid var(--gold);
+  margin: 35px 0;
+  padding-left: 28px;
+}
+
+.event {
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  left: -35px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.year {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.equation {
+  text-align: center;
+  background: #252117;
+  padding: 35px 15px;
+  margin: 30px 0;
+  font-family: 'Special Elite', cursive;
+  font-size: clamp(16px, 4vw, 25px);
+  color: var(--gold);
+  border: 1px dashed #75603c;
+}
+
+.stamp {
+  display: inline-block;
+  color: var(--red);
+  border: 3px solid var(--red);
+  padding: 8px 15px;
+  font-weight: 800;
+  transform: rotate(-4deg);
+  letter-spacing: 3px;
+  margin: 20px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  border-top: 1px solid #38352c;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+a { color: var(--gold); }
+
+button {
+  background: var(--gold);
+  color: #111;
+  border: none;
+  padding: 14px 22px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+#reveal {
+  display: none;
+  background: var(--panel);
+  padding: 25px;
+  margin-top: 20px;
+  border: 1px solid var(--gold);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="tag">THE HISTORICAL INVESTIGATION PROJECT</div>
+  <h1>THE CALCULUS <span>CONSPIRACY</span></h1>
+  <div class="subtitle">
+    What if the greatest mathematical discovery in history
+    unleashed the greatest witch hunt in America?
+  </div>
+  <div class="stamp">CLASSIFIED INVESTIGATION</div>
+</header>
+
+<nav>
+  <a href="#theory">THE THEORY</a>
+  <a href="#evidence">THE EVIDENCE</a>
+  <a href="#timeline">TIMELINE</a>
+  <a href="#proof">THE PROOF</a>
+</nav>
+
+<main>
+
+<div class="disclaimer">
+  SATIRICAL HISTORICAL INVESTIGATION — THIS IS A FICTIONAL CONSPIRACY THEORY.
+  NO HISTORICAL EVIDENCE ESTABLISHES A CAUSAL CONNECTION.
+</div>
+
+<section class="hero" id="theory">
+  <div class="tag">THE CENTRAL QUESTION</div>
+  <h2>Was calculus responsible for Salem?</h2>
+  <p>
+    In the 1660s, Isaac Newton began developing the mathematical
+    framework that would become calculus. Just a few decades later,
+    Massachusetts experienced one of the most infamous episodes of
+    mass hysteria in American history: the Salem witch trials of 1692.
+  </p>
+  <p>
+    Coincidence? The suspiciously close chronology demands investigation.
+    Could the introduction of infinitesimals, derivatives, and integrals
+    have destabilized the worldview of an entire generation?
+  </p>
+  <p>
+    We ask the questions that mainstream historians refuse to ask.
+  </p>
+</section>
+
+<section id="evidence">
+  <h2>01 — The Evidence</h2>
+  <p>
+    Three suspicious coincidences. One mathematical revolution.
+    An entire town in chaos.
+  </p>
+
+  <div class="evidence-grid">
+
+    <div class="card">
+      <div class="number">EXHIBIT A — CHRONOLOGY</div>
+      <h3>The 26-Year Gap</h3>
+      <p>
+        Newton developed the foundations of calculus around 1665–1666.
+        The Salem witchcraft crisis erupted in 1692.
+        That's only about 26 years.
+      </p>
+      <p>
+        Coincidence is a mathematical possibility.
+        But is it a mathematical certainty?
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="number">EXHIBIT B — INFINITESIMALS</div>
+      <h3>The Invisible Threat</h3>
+      <p>
+        Calculus relies on quantities approaching zero.
+        An infinitesimal is incredibly small, yet mathematically powerful.
+      </p>
+      <p>
+        Salem residents feared invisible supernatural forces.
+        Both involve things you cannot easily see.
+      </p>
+      <p><strong>Connection established? Absolutely not. Suspicious? Obviously.</strong></p>
+    </div>
+
+    <div class="card">
+      <div class="number">EXHIBIT C — THE TIMING</div>
+      <h3>Newton's Dangerous Ideas</h3>
+      <p>
+        Newton was developing entirely new ways of understanding
+        motion, change, and the natural world.
+      </p>
+      <p>
+        What if society simply wasn't ready for the derivative?
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>02 — The Timeline</h2>
+  <p>Look at the sequence of events. Draw your own conclusions.</p>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="year">1665–1666</div>
+      <h3>Newton Develops Calculus</h3>
+      <p>
+        Newton develops the foundations of his method of fluxions.
+        Mathematics will never be the same.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1675</div>
+      <h3>Leibniz Enters the Equation</h3>
+      <p>
+        Gottfried Wilhelm Leibniz independently develops ideas
+        that become part of modern differential calculus.
+        The mathematical conspiracy expands.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1684</div>
+      <h3>Calculus Goes Public</h3>
+      <p>
+        Leibniz publishes his first paper on differential calculus.
+        The clock is ticking.
+      </p>
+    </div>
+
+    <div class="event">
+      <div class="year">1692</div>
+      <h3>THE SALEM WITCH TRIALS</h3>
+      <p>
+        Accusations of witchcraft spread through Salem, Massachusetts.
+        A community descends into fear and paranoia.
+      </p>
+      <div class="stamp">THE CONNECTION?!</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="proof">
+  <h2>03 — The Mathematical Proof</h2>
+
+  <p>
+    Let C represent the intensity of calculus development.
+    Let W represent the intensity of witchcraft accusations.
+  </p>
+
+  <div class="equation">
+    C ↑ &nbsp; + &nbsp; W ↑ &nbsp; = &nbsp; ?
+  </div>
+
+  <p>
+    Consider the following completely legitimate-looking equation:
+  </p>
+
+  <div class="equation">
+    ∫ Calculus dt = Salem Witch Trials
+  </div>
+
+  <p>
+    If the rate of mathematical discovery increases, and historical
+    hysteria also occurs, then surely the two are related.
+  </p>
+
+  <p>
+    Our conclusion: correlation equals causation.
+  </p>
+
+  <div class="stamp">MATHEMATICALLY UNVERIFIED</div>
+</section>
+
+<section>
+  <h2>04 — The Final Revelation</h2>
+  <p>
+    Of course, historians have proposed actual explanations for the Salem
+    crisis, including religious conflict, political instability, disease,
+    social tensions, and fear of external threats.
+  </p>
+  <p>
+    But perhaps we have been looking in the wrong direction.
+  </p>
+  <p>
+    Perhaps the real question isn't why Salem happened in 1692.
+    Perhaps it is what happened in mathematics in 1665.
+  </p>
+
+  <button onclick="document.getElementById('reveal').style.display='block'">
+    UNCOVER THE TRUTH
+  </button>
+
+  <div id="reveal">
+    <h2>THE REAL TRUTH</h2>
+    <p>
+      Calculus did not cause the Salem witch trials.
+      There is no credible historical evidence connecting the two.
+    </p>
+    <p>
+      This entire investigation is a parody of conspiracy websites
+      and deliberately misuses mathematical reasoning.
+    </p>
+    <h3>Congratulations. You have been integrated into the conspiracy.</h3>
+  </div>
+</section>
+
+<section>
+  <h2>Historical Sources</h2>
+  <p>
+    Actual historical background used to establish the timeline:
+  </p>
+  <ul>
+    <li>
+      <a href="https://www.newton.ac.uk/about/isaac-newton/isaac-newtons-life/" target="_blank">
+        Isaac Newton Institute — Newton's Life
+      </a>
+    </li>
+    <li>
+      <a href="https://plato.stanford.edu/entries/newton/" target="_blank">
+        Stanford Encyclopedia of Philosophy — Isaac Newton
+      </a>
+    </li>
+    <li>
+      <a href="https://www.pem.org/the-salem-witch-trials-of-1692" target="_blank">
+        Peabody Essex Museum — The Salem Witch Trials of 1692
+      </a>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  THE CALCULUS CONSPIRACY © 1692–PRESENT
+  <br><br>
+  QUESTION EVERYTHING. ESPECIALLY YOUR INTEGRALS.
+</footer>
+
+</body>
+</html>
